@@ -11,13 +11,14 @@ export async function POST(request) {
     // 1. Creamos la sesión de pago en Stripe
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',  // Es un pago único, no una suscripción
-      success_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'}/cancel`,
+      success_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001'}/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3001'}/cancel`,
       line_items: [
         {
           // IMPORTANTE: Aquí va el ID del precio que creaste en Stripe
           // Debes copiarlo de tu dashboard de Stripe
-          price: 'price_1TgkRbLDDQK1mhdAfp4qlZQQ', // 👈 CAMBIA ESTO por tu ID real
+          price: 'price_1TgkRbLDDQK1mhdAfp4qlZQQ',
+           // 👈 CAMBIA ESTO por tu ID real
           quantity: 1,
         },
       ],
